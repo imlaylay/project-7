@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#28351f">
+  <title>Animal Orchestra — A Little World of Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Animal Orchestra home">
+        <span class="wordmark-icon">♫</span>
+        <span>ANIMAL <i>ORCHESTRA</i></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#musicians">The Musicians</a>
+        <a href="#playground">Playground</a>
+        <a href="#how-to-play">How to Play</a>
+      </nav>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">
+        <span class="sound-dot"></span><span id="soundToggleText">SOUND ON</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero forest-scene" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE WORLD OF MUSIC</p>
+          <h1 id="hero-title">Animal<br><em>Band.</em></h1>
+          <p class="hero-description">Four little musicians.<br>Music making start here.</p>
+          <a class="primary-button" href="#playground">Enter the orchestra <span>↘</span></a>
+        </div>
+        <div class="hero-note" aria-hidden="true">listen · play · imagine</div>
+        <div class="hero-singer" aria-label="The forest's singer">
+          <img src="images/sing.webp" alt="A little hamster singing into a microphone">
+          <span class="singer-label">the singer</span>
+        </div>
+        <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+      </section>
+
+      <section class="intro-section" id="musicians">
+        <div class="section-heading">
+          <p class="eyebrow">MEET THE BAND</p>
+          <h2>Every animal has<br><em>a sound to share.</em></h2>
+          <p>Meet the musicians hiding among the trees. Choose one to discover its instrument.</p>
+        </div>
+
+        <div class="musician-grid">
+          <button class="musician-card" type="button" data-instrument="accordion" aria-pressed="false">
+            <span class="card-number">01</span>
+            <img src="images/accordion.webp" alt="Kitten wearing a beret and playing an accordion">
+            <span class="card-info"><strong>Accordion Cat</strong><small></small><kbd>A</kbd></span>
+          </button>
+          <button class="musician-card" type="button" data-instrument="flute" aria-pressed="false">
+            <span class="card-number">02</span>
+            <img src="images/flute.webp" alt="Little mouse playing a golden flute">
+            <span class="card-info"><strong>Flute Mouse</strong><small></small><kbd>S</kbd></span>
+          </button>
+          <button class="musician-card" type="button" data-instrument="guitar" aria-pressed="false">
+            <span class="card-number">03</span>
+            <img src="images/guitar.webp" alt="Puppy playing a red electric guitar">
+            <span class="card-info"><strong>Guitar Puppy</strong><small></small><kbd>D</kbd></span>
+          </button>
+          <button class="musician-card" type="button" data-instrument="piano" aria-pressed="false">
+            <span class="card-number">04</span>
+            <img src="images/piano.webp" alt="Hamster playing a tiny grand piano">
+            <span class="card-info"><strong>Piano Hamster</strong><small></small><kbd>F</kbd></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="play-section" id="playground">
+        <div class="play-heading">
+          <div>
+            <p class="eyebrow">THE FOREST PLAYGROUND</p>
+            <h2>Make your <em>own music.</em></h2>
+            <p>Choose more than one musician and let their sounds play together.</p>
+          </div>
+          <div class="live-indicator"><span></span></div>
+        </div>
+
+        <div class="stage forest-scene">
+          <div class="stage-sunlight" aria-hidden="true"></div>
+          <div class="stage-title"><span>YOUR LITTLE BAND</span><span class="stage-stars">✳ ✦ ✳</span></div>
+          <div class="stage-animals">
+            <button class="stage-animal" type="button" data-instrument="accordion" aria-pressed="false" aria-label="Select Accordion Cat">
+              <span class="stage-key">A</span><img src="images/accordion.webp" alt=""><span class="stage-name">Accordion Cat</span>
+            </button>
+            <button class="stage-animal" type="button" data-instrument="flute" aria-pressed="false" aria-label="Select Flute Mouse">
+              <span class="stage-key">S</span><img src="images/flute.webp" alt=""><span class="stage-name">Flute Mouse</span>
+            </button>
+            <button class="stage-animal" type="button" data-instrument="guitar" aria-pressed="false" aria-label="Select Guitar Puppy">
+              <span class="stage-key">D</span><img src="images/guitar.webp" alt=""><span class="stage-name">Guitar Puppy</span>
+            </button>
+            <button class="stage-animal" type="button" data-instrument="piano" aria-pressed="false" aria-label="Select Piano Hamster">
+              <span class="stage-key">F</span><img src="images/piano.webp" alt=""><span class="stage-name">Piano Hamster</span>
+            </button>
+          </div>
+          <div class="stage-footer"><span id="stageStatus">Choose a musician to begin</span><span>CLICK AN ANIMAL TO ADD / REMOVE</span></div>
+        </div>
+
+        <div class="instrument-panel">
+          <div class="instrument-panel-top">
+            <div>
+              <p class="eyebrow">NOW PLAYING</p>
+              <h3 id="selectedInstrumentName">Choose your musicians</h3>
+            </div>
+            <div class="panel-actions">
+              <button class="utility-button" id="clearButton" type="button">Clear band</button>
+              <button class="stop-button" id="stopButton" type="button"><span>■</span> Stop all</button>
+            </div>
+          </div>
+          <div class="keyboard-instructions">
+            <span>Play with your mouse or keyboard</span>
+            <span class="keyboard-range">A S D F G H J</span>
+          </div>
+          <div class="piano-keyboard" id="pianoKeyboard" aria-label="Virtual piano keyboard">
+            <button class="piano-key" type="button" data-note="C4"><span class="key-letter">A</span><span class="key-note">C</span></button>
+            <button class="piano-key" type="button" data-note="D4"><span class="key-letter">S</span><span class="key-note">D</span></button>
+            <button class="piano-key" type="button" data-note="E4"><span class="key-letter">D</span><span class="key-note">E</span></button>
+            <button class="piano-key" type="button" data-note="F4"><span class="key-letter">F</span><span class="key-note">F</span></button>
+            <button class="piano-key" type="button" data-note="G4"><span class="key-letter">G</span><span class="key-note">G</span></button>
+            <button class="piano-key" type="button" data-note="A4"><span class="key-letter">H</span><span class="key-note">A</span></button>
+            <button class="piano-key" type="button" data-note="B4"><span class="key-letter">J</span><span class="key-note">B</span></button>
+          </div>
+          <p class="sound-note" id="soundNote">Select one or more animals above. Their instruments will play the same notes together.</p>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-to-play">
+        <div class="how-title">
+          <p class="eyebrow">A LITTLE GUIDE</p>
+          <h2>How to <em>play.</em></h2>
+        </div>
+        <div class="how-steps">
+          <article><span>01</span><h3>Choose your band</h3><p>Click an animal on the forest stage. Select several to combine their instruments.</p></article>
+          <article><span>02</span><h3>Play a note</h3><p>Click the piano keys or press A, S, D, F, G, H and J on your keyboard.</p></article>
+          <article><span>03</span><h3>Make it yours</h3><p>Mix the sounds, try different notes and create your own little forest song.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark" href="#"><span class="wordmark-icon">♫</span><span>ANIMAL <i>ORCHESTRA</i></span></a>
+      <p>Made for curious ears and tiny musicians.</p>
+      <a href="#hero-title">Back to the forest ↑</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
