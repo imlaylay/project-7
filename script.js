@@ -78,7 +78,7 @@ function playSample(instrumentId, note) {
 
   const audio = new Audio(samplePath(instrumentId, note));
   audio.preload = "auto";
-  audio.volume = instrumentId === "flute" ? 3.0 : 0.85;
+ audio.volume = instrumentId === "flute" ? 1.0 : 0.85;
   activeVoices.set(key, audio);
   
 
